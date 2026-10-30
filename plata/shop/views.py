@@ -2,7 +2,7 @@ from functools import wraps
 import logging
 
 from django import forms
-from django.conf.urls import include, patterns, url
+from django.conf.urls import include, url
 from django.contrib import auth, messages
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import ValidationError
@@ -174,8 +174,7 @@ class Shop(object):
         return url(r'^order/new/$', self.order_new, name='plata_order_new')
 
     def get_shop_urls(self):
-        return patterns(
-            '',
+        return [
             self.get_cart_url(),
             self.get_checkout_url(),
             self.get_discounts_url(),
@@ -183,14 +182,14 @@ class Shop(object):
             self.get_success_url(),
             self.get_failure_url(),
             self.get_new_url(),
-        )
+        ]
 
     def get_payment_urls(self):
         urls = [
             url(r'', include(module.urls))
             for module in self.get_payment_modules()
         ]
-        return patterns('', *urls)
+        return urls
 
     def get_payment_modules(self, request=None):
         """
