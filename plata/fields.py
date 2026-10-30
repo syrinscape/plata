@@ -5,6 +5,7 @@ import simplejson as json
 
 from django import forms
 from django.db import models
+from django.db.models.query_utils import DeferredAttribute
 from django.utils.functional import curry
 from django.utils.translation import ugettext_lazy as _
 
@@ -60,7 +61,16 @@ class JSONFormField(forms.fields.CharField):
         return super(JSONFormField, self).clean(value, *args, **kwargs)
 
 
-class JSONField(models.TextField, metaclass=models.SubfieldBase):
+class ConvertedAttribute(DeferredAttribute):
+    def __init__(self, field, model):
+        super(ConvertedAttribute, self).__init__(field.attname, model)
+        self.field = field
+
+    def __set__(self, instance, value):
+        instance.__dict__[self.field.attname] = self.field.to_python(value)
+
+
+class JSONField(models.TextField):
     """
     TextField which transparently serializes/unserializes JSON objects
 
@@ -69,6 +79,10 @@ class JSONField(models.TextField, metaclass=models.SubfieldBase):
     """
 
     formfield = JSONFormField
+
+    def contribute_to_class(self, cls, name, **kwargs):
+        super(JSONField, self).contribute_to_class(cls, name, **kwargs)
+        setattr(cls, self.attname, ConvertedAttribute(self, cls))
 
     def to_python(self, value):
         """Convert our string value to JSON after we load it from the DB"""

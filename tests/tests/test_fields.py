@@ -1,5 +1,7 @@
 import unittest
 
+from django.db import connection, models
+
 from plata.fields import CurrencyField, JSONField, json_encode_default
 
 
@@ -22,6 +24,28 @@ class JSONFieldConversionTests(unittest.TestCase):
 
         self.assertEqual(field.to_python('{"count": 2}'), {'count': 2})
         self.assertEqual(field.get_prep_value({'count': 2}), '{"count": 2}')
+
+    def test_assignment_and_deferred_database_loading_decode_json(self):
+        class Record(models.Model):
+            data = JSONField()
+
+            class Meta:
+                app_label = "tests"
+
+        with connection.schema_editor() as editor:
+            editor.create_model(Record)
+        try:
+            record = Record(data='{"count": 2}')
+            self.assertEqual(record.data, {"count": 2})
+            record.data = '{"count": 3}'
+            self.assertEqual(record.data, {"count": 3})
+            record.save()
+            loaded = Record.objects.only("pk").get(pk=record.pk)
+            self.assertNotIn("data", loaded.__dict__)
+            self.assertEqual(loaded.data, {"count": 3})
+        finally:
+            with connection.schema_editor() as editor:
+                editor.delete_model(Record)
 
 
 class UnsupportedValue(object):
