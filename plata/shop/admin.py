@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.core.urlresolvers import NoReverseMatch, reverse
+from django.urls import NoReverseMatch, reverse
 from django.utils.translation import ugettext_lazy as _
 
 from plata.discount.models import AppliedDiscount

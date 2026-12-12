@@ -5,7 +5,7 @@ import re
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.core.urlresolvers import get_callable
+from django.urls import get_callable
 from django.db import models
 from django.db.models import F, ObjectDoesNotExist, Sum, Q
 from django.utils.translation import ugettext_lazy as _

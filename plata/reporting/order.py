@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from django.core.urlresolvers import get_callable
+from django.urls import get_callable
 from django.utils.text import capfirst
 from django.utils.translation import activate, ugettext as _
 
