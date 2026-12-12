@@ -62,8 +62,8 @@ class JSONFormField(forms.fields.CharField):
 
 
 class ConvertedAttribute(DeferredAttribute):
-    def __init__(self, field, model):
-        super(ConvertedAttribute, self).__init__(field.attname, model)
+    def __init__(self, field):
+        super(ConvertedAttribute, self).__init__(field.attname)
         self.field = field
 
     def __set__(self, instance, value):
@@ -82,7 +82,7 @@ class JSONField(models.TextField):
 
     def contribute_to_class(self, cls, name, **kwargs):
         super(JSONField, self).contribute_to_class(cls, name, **kwargs)
-        setattr(cls, self.attname, ConvertedAttribute(self, cls))
+        setattr(cls, self.attname, ConvertedAttribute(self))
 
     def to_python(self, value):
         """Convert our string value to JSON after we load it from the DB"""
