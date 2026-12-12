@@ -32,7 +32,7 @@ class BaseCheckoutForm(forms.ModelForm):
 
             if users:
                 if self.request.user not in users:
-                    if self.request.user.is_authenticated():
+                    if self.request.user.is_authenticated:
                         self._errors['email'] = self.error_class([
                             _('This e-mail address belongs to a different account.')])
                     else:
@@ -51,15 +51,15 @@ class BaseCheckoutForm(forms.ModelForm):
 
         if contact:
             order.user = contact.user
-        elif self.request.user.is_authenticated():
+        elif self.request.user.is_authenticated:
             order.user = self.request.user
 
         if (self.cleaned_data.get('create_account') and not contact) or (
-                not contact and self.request.user.is_authenticated()):
+                not contact and self.request.user.is_authenticated):
             password = None
             email = self.cleaned_data.get('email')
 
-            if not self.request.user.is_authenticated():
+            if not self.request.user.is_authenticated:
                 password = User.objects.make_random_password()
                 params = {'email': email, 'password': password}
                 if getattr(User, 'USERNAME_FIELD', 'username') == 'username':

@@ -240,7 +240,7 @@ class Shop(object):
                 order = self.order_model.objects.create(
                     currency=getattr(contact, 'currency', self.default_currency(request)),
                     user=getattr(contact, 'user',
-                        request.user if request.user.is_authenticated() else None),
+                        request.user if request.user.is_authenticated else None),
                     language_code=getattr(request, 'LANGUAGE_CODE', ''),
                     )
 
@@ -254,7 +254,7 @@ class Shop(object):
         Return the contact object bound to the current user if the user is
         authenticated. Returns ``None`` if no contact exists.
         """
-        if not user.is_authenticated():
+        if not user.is_authenticated:
             return None
 
         try:
@@ -360,7 +360,7 @@ class Shop(object):
 
     def checkout(self, request, order):
         """Handles the first step of the checkout process"""
-        if not request.user.is_authenticated():
+        if not request.user.is_authenticated:
             if request.method == 'POST' and '_login' in request.POST:
                 loginform = AuthenticationForm(data=request.POST, prefix='login')
 
