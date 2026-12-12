@@ -2,7 +2,7 @@ from functools import wraps
 import logging
 
 from django import forms
-from django.conf.urls import include, url
+from django.urls import include, re_path as url
 from django.contrib import auth, messages
 from django.contrib.auth.forms import AuthenticationForm
 from django.core.exceptions import ValidationError
@@ -10,7 +10,7 @@ from django.urls import get_callable, reverse
 from django.forms.models import ModelForm, inlineformset_factory
 from django.http import HttpResponseRedirect
 from django.shortcuts import redirect as django_redirect, render
-from django.utils.translation import ugettext as _
+from django.utils.translation import gettext as _
 
 import plata
 from plata.shop import forms as shop_forms

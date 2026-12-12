@@ -17,7 +17,7 @@ import urllib.request
 from django.conf import settings
 from django.http import HttpResponse, HttpResponseForbidden
 from django.utils.decorators import method_decorator
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
 
 import plata
@@ -37,7 +37,7 @@ class PaymentProcessor(ProcessorBase):
     default_name = _('Paypal')
 
     def get_urls(self):
-        from django.conf.urls import url
+        from django.urls import re_path as url
 
         return [
             url(r'^payment/paypal/ipn/$', self.ipn, name='plata_payment_paypal_ipn'),

@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from django.urls import get_callable
 from django.utils.text import capfirst
-from django.utils.translation import activate, ugettext as _
+from django.utils.translation import activate, gettext as _
 
 from pdfdocument.document import cm, mm
 from pdfdocument.elements import create_stationery_fn

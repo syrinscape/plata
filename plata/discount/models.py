@@ -5,7 +5,7 @@ import random
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import ObjectDoesNotExist, Q
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 import plata
 from plata.fields import CurrencyField, JSONField

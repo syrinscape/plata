@@ -20,7 +20,7 @@ import logging
 from django.conf import settings
 from django.http import HttpResponse, HttpResponseForbidden
 from django.utils.decorators import method_decorator
-from django.utils.translation import ugettext_lazy as _, get_language, to_locale
+from django.utils.translation import gettext_lazy as _, get_language, to_locale
 from django.views.decorators.csrf import csrf_exempt
 
 import plata
@@ -80,7 +80,7 @@ class PaymentProcessor(ProcessorBase):
     default_name = _('Postfinance')
 
     def get_urls(self):
-        from django.conf.urls import url
+        from django.urls import re_path as url
 
         return [
             url(r'^payment/postfinance/ipn/$', self.ipn, name='plata_payment_postfinance_ipn'),

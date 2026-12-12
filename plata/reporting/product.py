@@ -3,7 +3,7 @@ import xlwt
 
 from django.db.models import Sum
 from django.utils.text import capfirst
-from django.utils.translation import ugettext as _
+from django.utils.translation import gettext as _
 
 import plata
 from plata.product.stock.models import Period, StockTransaction

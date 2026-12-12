@@ -8,7 +8,7 @@ from datetime import datetime
 import logging
 
 from django.shortcuts import redirect
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 import plata
 from plata.payment.modules.base import ProcessorBase

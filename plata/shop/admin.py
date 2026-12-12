@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import NoReverseMatch, reverse
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 from plata.discount.models import AppliedDiscount
 from plata.shop import models

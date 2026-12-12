@@ -22,7 +22,7 @@ from django.core.checks import Error, register
 from django.core.exceptions import FieldError, ValidationError
 from django.db import models
 from django.db.models import Sum, Q, signals
-from django.utils.translation import ugettext_lazy as _, ugettext
+from django.utils.translation import gettext_lazy as _, gettext
 
 import plata
 from plata.fields import CurrencyField
@@ -39,8 +39,8 @@ class PeriodManager(models.Manager):
             return self.filter(start__lte=datetime.now()).order_by('-start')[0]
         except IndexError:
             return self.create(
-                name=ugettext('Automatically created'),
-                notes=ugettext('Automatically created because no period existed yet.'))
+                name=gettext('Automatically created'),
+                notes=gettext('Automatically created because no period existed yet.'))
 
 
 class Period(models.Model):
@@ -76,14 +76,14 @@ class StockTransactionManager(models.Manager):
         variations with their current ``items_in_stock`` value
         """
 
-        period = Period.objects.create(name=name or ugettext('New period'))
+        period = Period.objects.create(name=name or gettext('New period'))
 
         for p in plata.product_model()._default_manager.all():
             p.stock_transactions.create(
                 period=period,
                 type=StockTransaction.INITIAL,
                 change=p.items_in_stock,
-                notes=ugettext('New period'),
+                notes=gettext('New period'),
                 )
 
     def items_in_stock(self, product, update=False, exclude_order=None,
