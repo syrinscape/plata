@@ -1,3 +1,5 @@
+from functools import partial
+
 import datetime
 import decimal
 import logging
@@ -6,7 +8,6 @@ import simplejson as json
 from django import forms
 from django.db import models
 from django.db.models.query_utils import DeferredAttribute
-from django.utils.functional import curry
 from django.utils.translation import ugettext_lazy as _
 
 import plata
@@ -19,7 +20,7 @@ except TypeError:
 
 
 #: Field offering all defined currencies
-CurrencyField = curry(models.CharField, _('currency'), max_length=3, choices=list(zip(
+CurrencyField = partial(models.CharField, _('currency'), max_length=3, choices=list(zip(
     plata.settings.CURRENCIES, plata.settings.CURRENCIES)))
 
 
