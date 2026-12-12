@@ -25,6 +25,6 @@ urlpatterns = [
         name='plata_product_list'),
     url(r'^products/(\d+)/$', views.product_detail,
         name='plata_product_detail'),
-    url(r'^admin/', include(admin.site.urls)),
+    url(r'^admin/', admin.site.urls),
     url(r'^reporting/', include('plata.reporting.urls')),
 ]
