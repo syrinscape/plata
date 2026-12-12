@@ -121,7 +121,8 @@ class Order(BillingShippingAddress):
         blank=True,
         null=True,
         verbose_name=_('user'),
-        related_name='orders'
+        related_name='orders',
+        on_delete=models.CASCADE,
     )
     language_code = models.CharField(_('language'), max_length=10,
         default='', blank=True)
@@ -426,7 +427,8 @@ Order.register_validator(validate_order_currencies, Order.VALIDATE_BASE)
 class OrderItem(models.Model):
     """Single order line item"""
 
-    order = models.ForeignKey(Order, related_name='items')
+    order = models.ForeignKey(Order, related_name='items',
+        on_delete=models.CASCADE)
     product = models.ForeignKey(plata.settings.PLATA_SHOP_PRODUCT, verbose_name=_('product'),
         blank=True, null=True, on_delete=models.SET_NULL)
 
@@ -521,7 +523,8 @@ class OrderStatus(models.Model):
     visible for analysis after the fact.
     """
 
-    order = models.ForeignKey(Order, related_name='statuses')
+    order = models.ForeignKey(Order, related_name='statuses',
+        on_delete=models.CASCADE)
     created = models.DateTimeField(_('created'), default=datetime.now)
     status = models.PositiveIntegerField(_('status'), choices=Order.STATUS_CHOICES)
     notes = models.TextField(_('notes'), blank=True)
@@ -573,7 +576,8 @@ class OrderPayment(models.Model):
         (AUTHORIZED, _('authorized')),
         )
 
-    order = models.ForeignKey(Order, verbose_name=_('order'), related_name='payments')
+    order = models.ForeignKey(Order, verbose_name=_('order'), related_name='payments',
+        on_delete=models.CASCADE)
     timestamp = models.DateTimeField(_('timestamp'), default=datetime.now)
     status = models.PositiveIntegerField(_('status'), choices=STATUS_CHOICES,
         default=PENDING)
@@ -657,7 +661,7 @@ class PriceBase(models.Model):
         help_text=_('Is tax included in given unit price?'),
         default=plata.settings.PLATA_PRICE_INCLUDES_TAX)
     tax_class = models.ForeignKey(TaxClass, verbose_name=_('tax class'),
-                                  related_name='+')
+                                  related_name='+', on_delete=models.CASCADE)
 
     def __str__(self):
         return u'%s %.2f' % (self.currency, self.unit_price)

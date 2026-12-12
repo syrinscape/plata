@@ -213,17 +213,21 @@ class StockTransaction(models.Model):
         )
 
     period = models.ForeignKey(Period, default=Period.objects.current,
-        related_name='stock_transactions', verbose_name=_('period'))
+        related_name='stock_transactions', verbose_name=_('period'),
+        on_delete=models.CASCADE)
     created = models.DateTimeField(_('created'), default=datetime.now)
     product = models.ForeignKey(plata.settings.PLATA_SHOP_PRODUCT,
-        related_name='stock_transactions', verbose_name=_('product'))
+        related_name='stock_transactions', verbose_name=_('product'),
+        on_delete=models.CASCADE)
     type = models.PositiveIntegerField(_('type'), choices=TYPE_CHOICES)
     change = models.IntegerField(_('change'),
         help_text=_('Use negative numbers for sales, lendings and other outgoings.'))
     order = models.ForeignKey(Order, blank=True, null=True,
-        related_name='stock_transactions', verbose_name=_('order'))
+        related_name='stock_transactions', verbose_name=_('order'),
+        on_delete=models.CASCADE)
     payment = models.ForeignKey(OrderPayment, blank=True, null=True,
-        related_name='stock_transactions', verbose_name=_('order payment'))
+        related_name='stock_transactions', verbose_name=_('order payment'),
+        on_delete=models.CASCADE)
 
     notes = models.TextField(_('notes'), blank=True)
 

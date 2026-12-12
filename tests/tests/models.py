@@ -24,7 +24,8 @@ class Product(ProductBase):
 
 
 class Price(PriceBase):
-    product = models.ForeignKey(Product, related_name='prices')
+    product = models.ForeignKey(Product, related_name='prices',
+        on_delete=models.CASCADE)
 
     class Meta:
         ordering = ['-id']

@@ -51,7 +51,8 @@ class DiscountBase(models.Model):
     currency = CurrencyField(blank=True, null=True,
         help_text=_('Only required for amount discounts.'))
     tax_class = models.ForeignKey(TaxClass, verbose_name=_('tax class'),
-        blank=True, null=True, help_text=_('Only required for amount discounts incl. tax.'))
+        blank=True, null=True, help_text=_('Only required for amount discounts incl. tax.'),
+        on_delete=models.CASCADE)
 
     config = JSONField(_('configuration'), blank=True,
         help_text=_('If you edit this field directly, changes below will be ignored.'))
@@ -290,7 +291,7 @@ class AppliedDiscount(DiscountBase):
     """
 
     order = models.ForeignKey(Order, related_name='applied_discounts',
-        verbose_name=_('order'))
+        verbose_name=_('order'), on_delete=models.CASCADE)
     code = models.CharField(_('code'), max_length=30) # We could make this a ForeignKey
                                                       # to Discount.code, but we do not
                                                       # want deletions to cascade to this
